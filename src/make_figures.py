@@ -20,7 +20,7 @@ def main() -> None:
 
     # 1. GC distribution of all records
     fig, ax = plt.subplots()
-    plot_gc_histogram(qc_df["gc"], ax=ax)
+    plot_gc_histogram(qc_df["gc_percent"], ax=ax)
     save_figure(fig, "results/gc_hist.png", dpi=150)
     plt.close(fig)
 

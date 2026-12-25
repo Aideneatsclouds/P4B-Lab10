@@ -1,6 +1,6 @@
 # SECB3203 Lab 10 - Visualization
 
-Student: <name, matric no>
+Student: Yaaswiny Abbiramavally Thinaharan 
 
 ## Setup
     python -m venv .venv
@@ -20,4 +20,4 @@ Student: <name, matric no>
 - `AI_USE_LOG.md` : my AI prompt log (or nil return)
 
 ## Notes
-All data are synthetic. Write here one thing you changed after looking at your own figure.
+All data are synthetic. After inspecting the generated `results/gc_hist.png` figure, I verified that the GC column was correctly mapped to `gc_percent` and noted that Matplotlib auto-placed decimal y-axis ticks (0.5, 1.5, 2.5) on a small integer count histogram, while confirming that `results/qc_counts.png` starts honestly at 0 and `results/group_scatter.png` clearly separates both conditions with a legend.
