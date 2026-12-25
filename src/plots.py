@@ -14,13 +14,23 @@ def _axes(ax):
 
 def plot_gc_histogram(values, ax=None):
     """Histogram of GC percentage values."""
-    raise NotImplementedError("TODO: implement plot_gc_histogram")
-
+    ax = _axes(ax)
+    ax.hist(values, bins=10, color=BRAND, edgecolor="white")
+    ax.set_xlabel("GC content (%)")
+    ax.set_ylabel("Number of amplicons")
+    ax.set_title("GC Content Distribution")
+    return ax
 
 def plot_group_scatter(df, x: str, y: str, group: str, ax=None):
     """Scatter plot of two columns, one colour per group, with a legend."""
-    raise NotImplementedError("TODO: implement plot_group_scatter")
-
+    ax = _axes(ax)
+    for name, subset in df.groupby(group):
+        ax.scatter(subset[x], subset[y], label=str(name))
+    ax.set_xlabel(x)
+    ax.set_ylabel(y)
+    ax.set_title(f"{y} vs {x} by {group}")
+    ax.legend()
+    return ax
 
 def plot_qc_counts(counts: dict[str, int], ax=None):
     """Bar chart of QC decisions; the y axis starts at zero."""
