@@ -34,9 +34,19 @@ def plot_group_scatter(df, x: str, y: str, group: str, ax=None):
 
 def plot_qc_counts(counts: dict[str, int], ax=None):
     """Bar chart of QC decisions; the y axis starts at zero."""
-    raise NotImplementedError("TODO: implement plot_qc_counts")
+    ax = _axes(ax)
+    labels = list(counts.keys())
+    values = list(counts.values())
+    ax.bar(labels, values, color=BRAND)
+    ax.set_ylim(bottom=0)
+    ax.set_ylabel("Number of reads")
+    ax.set_title("QC Pass/Flagged Counts")
+    return ax
 
 
 def save_figure(fig, path, dpi: int = 300) -> Path:
     """Save a figure, creating the parent folder, and return the path."""
-    raise NotImplementedError("TODO: implement save_figure")
+    out_path = Path(path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=dpi, bbox_inches="tight")
+    return out_path
