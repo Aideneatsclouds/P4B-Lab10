@@ -43,7 +43,6 @@ def plot_qc_counts(counts: dict[str, int], ax=None):
     ax.set_title("QC Pass/Flagged Counts")
     return ax
 
-
 def save_figure(fig, path, dpi: int = 300) -> Path:
     """Save a figure, creating the parent folder, and return the path."""
     out_path = Path(path)
